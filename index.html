@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="G4P Playbook">
+<title>G4P Staff Playbook</title>
+<style>
+:root {
+  --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--text2:#636366;--border:#e5e5ea;
+  --blue:#007aff;--red:#ff3b30;--orange:#ff9500;--green:#34c759;--purple:#af52de;--teal:#30b0c7;
+  --radius:13px;--shadow:0 1px 4px rgba(0,0,0,.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;background:var(--bg);color:var(--text);overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+.screen{display:none;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,20px)}
+.screen.active{display:block}
+.page-content{max-width:720px;margin:0 auto;padding:16px 16px 32px}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 16px;height:52px;display:flex;align-items:center;gap:8px}
+.topbar-back{background:none;border:none;color:var(--blue);font-size:17px;cursor:pointer;padding:8px 4px;white-space:nowrap;display:flex;align-items:center;gap:2px;min-width:44px;min-height:44px}
+.topbar-title{font-size:17px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-action{background:none;border:none;color:var(--blue);font-size:16px;font-weight:500;cursor:pointer;padding:8px 4px 8px 8px;min-height:44px;white-space:nowrap}
+.admin-banner{background:var(--orange);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:7px 16px;letter-spacing:.2px;position:sticky;top:52px;z-index:49}
+.admin-banner.hidden{display:none}
+.home-hero{padding:20px 16px 4px;max-width:720px;margin:0 auto}
+.home-title{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.home-sub{font-size:15px;color:var(--text2);margin-top:3px}
+.search-wrap{padding:12px 16px;max-width:720px;margin:0 auto;position:sticky;top:52px;z-index:40}
+.search-field{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 14px 11px 40px;font-size:16px;font-family:inherit;color:var(--text);outline:none;box-shadow:var(--shadow);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23636366' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.search-field:focus{border-color:var(--blue)}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px;max-width:720px;margin:0 auto}
+@media(min-width:540px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+.cat-card{background:var(--card);border-radius:var(--radius);padding:18px 16px 16px;cursor:pointer;border:none;text-align:left;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:opacity .12s;width:100%;min-height:44px}
+.cat-card:active{opacity:.65}
+.cat-card.is-emergency{border:2px solid var(--red)}
+.cat-stripe{position:absolute;top:0;left:0;width:4px;height:100%}
+.cat-icon{font-size:28px;display:block;margin-bottom:9px}
+.cat-name{font-size:14px;font-weight:600;line-height:1.3}
+.cat-count{font-size:12px;color:var(--text2);margin-top:3px}
+.cat-add-card{border:2px dashed var(--border)!important;background:transparent!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--text2)}
+.cat-add-card .cat-icon{margin:0;font-size:24px}
+.cat-add-card .cat-name{color:var(--text2);font-weight:500}
+.home-footer{text-align:center;padding:12px 16px 20px}
+.admin-trigger-btn{background:none;border:none;color:var(--text2);font-size:13px;padding:10px 16px;cursor:pointer;opacity:.6;min-height:44px}
+.search-info{font-size:13px;color:var(--text2);padding:4px 16px 10px;max-width:720px;margin:0 auto}
+.proc-group{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}
+.proc-item{display:flex;align-items:center;gap:12px;padding:15px 16px;background:var(--card);border:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--border);min-height:60px;transition:opacity .12s}
+.proc-item:last-child{border-bottom:none}
+.proc-item:active{opacity:.65}
+.proc-item-body{flex:1;min-width:0}
+.proc-item-title{font-size:15px;font-weight:500;line-height:1.3}
+.proc-item-sub{font-size:13px;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-urgent{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:.3px;white-space:nowrap;flex-shrink:0}
+.chevron{color:var(--border);font-size:18px;flex-shrink:0}
+.contacts-full-list{margin-bottom:20px}
+.contact-full-card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-full-info{flex:1;min-width:160px}
+.contact-full-name{font-size:15px;font-weight:600}
+.contact-full-role{font-size:13px;color:var(--text2);margin-top:1px}
+.contact-full-notes{font-size:12px;color:var(--text2);margin-top:3px;font-style:italic}
+.contact-actions{display:flex;gap:7px;flex-wrap:wrap}
+.c-btn{padding:8px 13px;border-radius:20px;border:none;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px;min-height:36px;white-space:nowrap}
+.c-btn-call{background:#e3f0ff;color:var(--blue)}
+.c-btn-sms{background:#e5f9eb;color:#1b8a3b}
+.c-btn-mail{background:#f2e8ff;color:#7b2fa3}
+.proc-detail{padding:20px 16px 40px;max-width:720px;margin:0 auto}
+.proc-emergency-box{background:#ffeaea;border:1.5px solid var(--red);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.proc-h1{font-size:24px;font-weight:700;letter-spacing:-.3px;margin-bottom:6px;line-height:1.2}
+.proc-summary{font-size:15px;color:var(--text2);line-height:1.5;margin-bottom:22px}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text2);margin-bottom:12px}
+.step-row{display:flex;gap:13px;margin-bottom:14px;align-items:flex-start}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-num.warn{background:var(--orange)}
+.step-text{font-size:15px;line-height:1.6;color:var(--text);flex:1}
+.step-row.is-warn .step-text{background:#fff7ec;border-left:3px solid var(--orange);padding:8px 12px;border-radius:0 8px 8px 0}
+.contacts-divider{border:none;border-top:1px solid var(--border);margin:24px 0 20px}
+.inline-contact{background:var(--card);border-radius:var(--radius);padding:13px 15px;margin-bottom:9px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-section{margin-bottom:28px}
+.admin-section-head{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text2);margin-bottom:8px;padding:0 2px}
+.admin-row{background:var(--card);border-radius:var(--radius);padding:13px 15px;margin-bottom:8px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+.admin-row-text{flex:1;min-width:0}
+.admin-row-name{font-size:15px;font-weight:500}
+.admin-row-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.admin-btns{display:flex;gap:6px;flex-shrink:0}
+.a-btn{padding:6px 12px;border-radius:8px;border:none;font-size:13px;font-weight:500;cursor:pointer;min-height:34px;white-space:nowrap}
+.a-btn-edit{background:#e3f0ff;color:var(--blue)}
+.a-btn-del{background:#ffeaea;color:var(--red)}
+.a-btn-view{background:var(--bg);color:var(--text2)}
+.btn{display:block;width:100%;padding:14px 20px;border-radius:var(--radius);border:none;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;margin-bottom:10px;text-align:center;min-height:50px;transition:opacity .12s}
+.btn:active{opacity:.7}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.btn-secondary{background:var(--border);color:var(--text)}
+.btn-ghost{background:transparent;color:var(--blue);margin-top:2px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.overlay.hidden{display:none}
+.sheet{background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:600px;max-height:88vh;overflow-y:auto;animation:slideUp .28s cubic-bezier(.32,.72,0,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-size:18px;font-weight:700;text-align:center;margin-bottom:20px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:16px 0}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);transition:background .1s,border-color .1s}
+.pin-dot.on{background:var(--blue);border-color:var(--blue)}
+.pin-error{text-align:center;color:var(--red);font-size:14px;min-height:20px;margin-bottom:10px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:0 auto}
+.pin-key{background:#f2f2f7;border:none;border-radius:50%;width:70px;height:70px;font-size:22px;font-weight:400;font-family:inherit;cursor:pointer;margin:0 auto;display:flex;align-items:center;justify-content:center;transition:background .1s}
+.pin-key:active{background:#d1d1d6}
+.pin-key.ghost{background:transparent;font-size:17px;color:var(--text2)}
+@media(min-width:480px){.pin-key{width:78px;height:78px}}
+.form-group{margin-bottom:15px}
+.form-label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:6px}
+.form-input,.form-textarea,.form-select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-size:16px;font-family:inherit;color:var(--text);background:var(--bg);outline:none}
+.form-input:focus,.form-textarea:focus{border-color:var(--blue)}
+.form-textarea{min-height:90px;resize:vertical}
+.form-check{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer;font-size:15px}
+.form-check input{width:20px;height:20px;cursor:pointer;accent-color:var(--blue)}
+.steps-list{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.step-edit-row{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--border)}
+.step-edit-row:last-child{border-bottom:none}
+.step-edit-input{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:inherit;background:#fff;outline:none;min-width:0}
+.step-edit-input:focus{border-color:var(--blue)}
+.step-warn-btn{background:none;border:none;font-size:18px;cursor:pointer;padding:4px;opacity:.3;flex-shrink:0;min-width:32px;min-height:32px;display:flex;align-items:center;justify-content:center}
+.step-warn-btn.on{opacity:1}
+.step-move-btn{background:var(--border);border:none;border-radius:6px;width:28px;height:28px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-del-btn{background:var(--red);color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+.step-add-btn{background:#e5f9eb;color:#1b8a3b;border:none;border-radius:10px;padding:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;width:100%;min-height:40px}
+.contact-check-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:15px}
+.contact-check-item:last-child{border-bottom:none}
+.contact-check-item input{accent-color:var(--blue);width:18px;height:18px;cursor:pointer}
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .1s}
+.swatch.selected{border-color:var(--text);transform:scale(1.1)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="admin-banner" class="admin-banner hidden">✏️ Admin Mode — tap "Done" to exit</div>
+
+<div id="screen-home" class="screen active">
+  <div class="home-hero"><div class="home-title">G4P Playbook</div><div class="home-sub">Game4Padel Docklands</div></div>
+  <div class="search-wrap"><input id="search-input" class="search-field" type="search" placeholder="Search procedures…" autocomplete="off" autocorrect="off" autocapitalize="off"></div>
+  <div id="search-results-section" class="hidden">
+    <div id="search-info" class="search-info"></div>
+    <div class="page-content" style="padding-top:0"><div id="search-list" class="proc-group"></div></div>
+  </div>
+  <div id="cat-section"><div id="cat-grid" class="cat-grid"></div></div>
+  <div class="home-footer"><button id="admin-trigger" class="admin-trigger-btn" onclick="promptPin()">⚙ Admin</button></div>
+</div>
+
+<div id="screen-category" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="go('home')">‹ Home</button>
+    <div class="topbar-title" id="cat-screen-title"></div>
+    <button class="topbar-action hidden" id="cat-add-btn">+ Add</button>
+  </div>
+  <div id="cat-screen-body" class="page-content"></div>
+</div>
+
+<div id="screen-procedure" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" id="proc-back-btn">‹ Back</button>
+    <div class="topbar-title" id="proc-screen-title"></div>
+    <button class="topbar-action hidden" id="proc-edit-btn">Edit</button>
+  </div>
+  <div id="proc-body" class="proc-detail"></div>
+</div>
+
+<div id="screen-admin" class="screen">
+  <div class="topbar">
+    <div style="flex:1"></div>
+    <div class="topbar-title" style="text-align:center">Admin</div>
+    <div style="flex:1;text-align:right"><button class="topbar-action" onclick="exitAdmin()">Done</button></div>
+  </div>
+  <div class="page-content">
+    <div class="admin-section"><div class="admin-section-head">Categories</div><div id="admin-cats"></div><button class="btn btn-secondary" onclick="openCatModal(null)">+ Add Category</button></div>
+    <div class="admin-section"><div class="admin-section-head">Contacts</div><div id="admin-contacts"></div><button class="btn btn-secondary" onclick="openContactModal(null)">+ Add Contact</button></div>
+    <div class="admin-section"><div class="admin-section-head">Security</div><button class="btn btn-secondary" onclick="changePin()">Change Admin PIN</button></div>
+    <div class="admin-section"><div class="admin-section-head" style="color:var(--red)">Danger Zone</div><button class="btn btn-danger" onclick="confirmAction('Reset all data to defaults?','This will delete all changes and restore original content. This cannot be undone.',doReset)">Reset to Defaults</button></div>
+  </div>
+</div>
+
+<div id="modal-pin" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-title" id="pin-title">Enter Admin PIN</div>
+    <div class="pin-dots"><div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div><div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div></div>
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinKey('1')">1</button><button class="pin-key" onclick="pinKey('2')">2</button><button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button><button class="pin-key" onclick="pinKey('5')">5</button><button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button><button class="pin-key" onclick="pinKey('8')">8</button><button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key ghost" onclick="closeModal('modal-pin')">Cancel</button><button class="pin-key" onclick="pinKey('0')">0</button><button class="pin-key ghost" onclick="pinBackspace()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cat" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-title" id="cat-modal-title">Add Category</div>
+    <input type="hidden" id="cat-id">
+    <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="cat-name" type="text" placeholder="e.g. Opening Procedures"></div>
+    <div class="form-group"><label class="form-label">Icon (one emoji)</label><input class="form-input" id="cat-icon" type="text" placeholder="🔑" maxlength="4" style="font-size:24px;text-align:center"></div>
+    <div class="form-group"><label class="form-label">Colour</label><div class="swatch-row" id="swatch-row"></div><input type="hidden" id="cat-colour" value="blue"></div>
+    <button class="btn btn-primary" onclick="saveCat()">Save Category</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-cat')">Cancel</button>
+  </div>
+</div>
+
+<div id="modal-proc" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-title" id="proc-modal-title">Add Procedure</div>
+    <input type="hidden" id="proc-id"><input type="hidden" id="proc-cat-id">
+    <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="proc-title" type="text" placeholder="e.g. Single Court Power Outage"></div>
+    <div class="form-group"><label class="form-label">Summary (one line)</label><input class="form-input" id="proc-summary" type="text" placeholder="Short description shown in the list"></div>
+    <div class="form-group"><label class="form-check"><input type="checkbox" id="proc-emergency"> Mark as Emergency (shows red URGENT badge)</label></div>
+    <div class="form-group">
+      <label class="form-label">Steps <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px">— tap ⚠️ to mark a step as a warning</span></label>
+      <div id="steps-editor"></div>
+      <button class="step-add-btn" onclick="addStep()">+ Add Step</button>
+    </div>
+    <div class="form-group"><label class="form-label">Linked Contacts</label><div id="contacts-checklist"></div></div>
+    <button class="btn btn-primary" onclick="saveProc()">Save Procedure</button>
+    <button class="btn btn-danger hidden" id="proc-del-btn" onclick="deleteProc()">Delete Procedure</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-proc')">Cancel</button>
+  </div>
+</div>
+
+<div id="modal-contact" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-title" id="contact-modal-title">Add Contact</div>
+    <input type="hidden" id="contact-id">
+    <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="contact-name" type="text"></div>
+    <div class="form-group"><label class="form-label">Role</label><input class="form-input" id="contact-role" type="text"></div>
+    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="contact-phone" type="tel"></div>
+    <div class="form-group"><label class="form-label">Email (optional)</label><input class="form-input" id="contact-email" type="email"></div>
+    <div class="form-group"><label class="form-label">Notes (optional)</label><input class="form-input" id="contact-notes" type="text"></div>
+    <button class="btn btn-primary" onclick="saveContact()">Save Contact</button>
+    <button class="btn btn-danger hidden" id="contact-del-btn" onclick="deleteContact()">Remove Contact</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-contact')">Cancel</button>
+  </div>
+</div>
+
+<div id="modal-confirm" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="modal-title" id="confirm-title"></div>
+    <p id="confirm-msg" style="text-align:center;color:var(--text2);font-size:15px;line-height:1.5;margin-bottom:24px"></p>
+    <button class="btn btn-danger" id="confirm-ok">Confirm</button>
+    <button class="btn btn-ghost" onclick="closeModal('modal-confirm')">Cancel</button>
+  </div>
+</div>
+
+<script>
+const COLS={blue:'#007aff',red:'#ff3b30',orange:'#ff9500',green:'#34c759',purple:'#af52de',teal:'#30b0c7'};
+const STORE='g4p_v2';const PINKEY='g4p_pin_v2';
+
+const DEFAULT={
+  categories:[
+    {id:'contacts',   name:'Key Contacts',         icon:'📞',colour:'blue',  order:0},
+    {id:'policies',   name:'Policies & Reference',  icon:'📋',colour:'teal',  order:1},
+    {id:'playtomic',  name:'Bookings & Payment',    icon:'💳',colour:'green', order:2},
+    {id:'customer',   name:'Customer Help',          icon:'👥',colour:'purple',order:3},
+    {id:'programs',   name:'Programs & Socials',    icon:'🏆',colour:'orange',order:4},
+    {id:'complaints', name:'Complaints & Incidents',icon:'🗣️',colour:'orange',order:5},
+    {id:'emergency',  name:'Emergency Procedures',  icon:'🚨',colour:'red',   order:6},
+  ],
+  contacts:[
+    {id:'martin',      name:'Martin',               role:'Manager',                    phone:'[UPDATE]',     email:'[UPDATE]',                    notes:'First escalation for all issues'},
+    {id:'head-office', name:'Head Office',           role:'Game4Padel HQ',              phone:'[UPDATE]',     email:'info@game4padel.com.au',      notes:'Use when Martin is unavailable'},
+    {id:'venue-phone', name:'Docklands Venue',       role:'Venue Phone',                phone:'0499 366 916', email:'docklands@game4padel.com.au', notes:'Main venue contact number'},
+    {id:'events',      name:'Events Team',            role:'Events & Programs',          phone:'',             email:'events@game4padel.com.au',    notes:'Forward events-related enquiries here'},
+    {id:'coaching',    name:'Coaching Team',          role:'Coaching & Academy',         phone:'',             email:'coaching@game4padel.com.au',  notes:'Forward coaching-related enquiries here'},
+    {id:'building',    name:'Building Management',   role:'Docklands Building',         phone:'[UPDATE]',     email:'',                            notes:'Power, plumbing, building structure, access'},
+    {id:'maintenance', name:'Maintenance',            role:'On-call Maintenance',        phone:'[UPDATE]',     email:'',                            notes:'Equipment damage, court repairs'},
+    {id:'electrician', name:'Emergency Electrician', role:'Electrical Faults',          phone:'[UPDATE]',     email:'',                            notes:'24/7 emergency call-out'},
+    {id:'playtomic-s', name:'Playtomic Support',     role:'Booking System',             phone:'[UPDATE]',     email:'support@playtomic.io',        notes:'System errors and booking issues'},
+    {id:'square',      name:'Square Support',         role:'Payment System',             phone:'1800 760 137', email:'',                            notes:'Available 24/7 for POS and payment issues'},
+    {id:'sos',         name:'Emergency Services',     role:'Police / Fire / Ambulance',  phone:'000',          email:'',                            notes:'Life-threatening emergencies only'},
+  ],
+  procedures:[
+    // CONTACTS
+    {id:'c1',categoryId:'contacts',title:'Who to Call for What',summary:'Match the issue to the right contact',isEmergency:false,contacts:['martin','building','maintenance','electrician','playtomic-s','square','sos'],steps:[
+      {text:'Martin — all escalations, anything outside your authority, staff issues, or situations you are unsure about.',isWarning:false},
+      {text:'Building Management — power outages, plumbing, structural issues, building access problems.',isWarning:false},
+      {text:'Maintenance — equipment damage, net or court repairs, non-electrical faults.',isWarning:false},
+      {text:'Emergency Electrician — electrical faults where building management is unresponsive, or the issue is isolated to Game4Padel only.',isWarning:false},
+      {text:'Playtomic Support — booking system errors, payments not syncing, app issues.',isWarning:false},
+      {text:'Square Support (1800 760 137) — POS terminal issues, payment processing errors, refund disputes.',isWarning:false},
+      {text:'000 — any life-threatening emergency, fire, serious injury, or security threat. Call this first, everything else second.',isWarning:true},
+    ]},
+    {id:'c2',categoryId:'contacts',title:'Email Routing Guide',summary:'Which emails go where — shift staff are responsible for the inbox',isEmergency:false,contacts:['events','coaching','venue-phone'],steps:[
+      {text:'All enquiries received during your shift must be answered. Maximum response time is 24 hours.',isWarning:false},
+      {text:'The person on shift is responsible for all emails in the club inbox: docklands@game4padel.com.au',isWarning:false},
+      {text:'Events-related enquiries: forward to events@game4padel.com.au',isWarning:false},
+      {text:'Coaching or academy enquiries: forward to coaching@game4padel.com.au',isWarning:false},
+      {text:'Always sign emails with your name so follow-up is easier for everyone.',isWarning:false},
+      {text:'Use email templates where available and adapt to the customer\'s specific question.',isWarning:false},
+    ]},
+    {id:'c3',categoryId:'contacts',title:'Phone Calls & WhatsApp',summary:'How to handle calls and WhatsApp during your shift',isEmergency:false,contacts:['venue-phone'],steps:[
+      {text:'Venue phone number: 0499 366 916. The person on shift is responsible for answering all calls.',isWarning:false},
+      {text:'Call back any missed calls during your shift — do not leave them for the next person.',isWarning:false},
+      {text:'WhatsApp Business: reply to private messages and community group messages during your shift.',isWarning:false},
+      {text:'All enquiries must be answered or acknowledged within 24 hours.',isWarning:false},
+    ]},
+    // POLICIES
+    {id:'p1',categoryId:'policies',title:'Opening Hours & Court Pricing',summary:'Trading hours and current court hire rates for Docklands',isEmergency:false,contacts:[],steps:[
+      {text:'Opening Hours — Docklands: Weekdays 8am to 12am (midnight). Weekends 8am to 11pm.',isWarning:false},
+      {text:'Court hire is available in 60-minute and 90-minute sessions.',isWarning:false},
+      {text:'Off-peak rate (8am–4pm weekdays): $65 per session.',isWarning:false},
+      {text:'Peak rate (4pm onwards, weekdays): $85 per session.',isWarning:false},
+      {text:'Weekend rate (all day): $85 per session.',isWarning:false},
+      {text:'Members get FREE court hire on weekday sessions before 4pm (Mon–Fri). The member only covers their share — non-members in the same booking still pay their own portion.',isWarning:false},
+    ]},
+    {id:'p2',categoryId:'policies',title:'Booking Rules',summary:'Advance windows, active booking limits, and on-site exceptions',isEmergency:false,contacts:['martin'],steps:[
+      {text:'All players must book through the Playtomic app. This is the primary booking method.',isWarning:false},
+      {text:'Exceptions: player is on-site and pays at the club, OR player contacts us unable to complete booking through the app (send them a payment link).',isWarning:false},
+      {text:'Advance booking window: 14 days for all players. Members can book 21 days in advance.',isWarning:false},
+      {text:'Active booking limits: maximum 2 bookings per day, up to 6 active bookings total.',isWarning:false},
+      {text:'If a player pays at the club: update Playtomic and mark as paid. No Playtomic account? Use the Guest option and mark as paid.',isWarning:false},
+      {text:'We are a cashless venue. Cash is not accepted under any circumstances.',isWarning:true},
+    ]},
+    {id:'p3',categoryId:'policies',title:'Cancellation & Rescheduling Policy',summary:'Rules for cancellations and rescheduling — what staff can and cannot do',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Cancellations must be made through the Playtomic app at least 24 hours before the reservation.',isWarning:false},
+      {text:'Cancellations with less than 24 hours notice are NOT accepted.',isWarning:true},
+      {text:'If cancelled within the permitted timeframe: customer receives a full refund (excluding Playtomic commission) to their original payment method within 2–10 business days.',isWarning:false},
+      {text:'Rescheduling: a customer can only reschedule if the original booking is NOT within the next 24 hours. Example — a match in 7 hours cannot be rescheduled, even to next week.',isWarning:false},
+      {text:'Customers cannot reschedule through the Playtomic app — they must contact us directly. You handle this in Playtomic on their behalf.',isWarning:false},
+      {text:'Extended bookings: if the court is free after the session, allow an extra 10–15 minutes at no charge. Exceptions: last booking of the night, or if they booked 60 min and want 90 min (charge the difference).',isWarning:false},
+    ]},
+    {id:'p4',categoryId:'policies',title:'Weather Policy',summary:'How to handle rain before and during a session',isEmergency:false,contacts:['martin'],steps:[
+      {text:'If it is raining BEFORE a reservation: offer to reschedule, provide credit, or fully refund the booking.',isWarning:false},
+      {text:'If rain starts MID-GAME (less than 30 min played): provide club credit for the full value of the booking (e.g. $65 or $85).',isWarning:false},
+      {text:'If rain starts MID-GAME (30 min or more played): provide club credit for the remaining time only.',isWarning:false},
+      {text:'Weather Cancellation Procedure: Contact the customer via text, phone call, or Playtomic chat. Offer three options: Reschedule for another date, Credit (do NOT cancel the booking — keep it active), or Refund (cancel the booking).',isWarning:false},
+      {text:'Once resolved: block the affected court in Playtomic to prevent new bookings on that slot.',isWarning:false},
+      {text:'If the customer does not respond through any channel: proceed with the cancellation.',isWarning:false},
+    ]},
+    {id:'p5',categoryId:'policies',title:'Equipment Hire & Test Rackets',summary:'Hire pricing and rules around test rackets',isEmergency:false,contacts:[],steps:[
+      {text:'Racket hire: $7 per racket. Rackets and balls are included at no extra cost for social games.',isWarning:false},
+      {text:'Balls hire pricing: [UPDATE — add current balls hire rate here]',isWarning:false},
+      {text:'Test Rackets: must always be tested with a G4P team member present.',isWarning:true},
+      {text:'Playing full matches with test rackets is not allowed — for demonstration and testing only.',isWarning:true},
+    ]},
+    {id:'p6',categoryId:'policies',title:'G4P Day Pass Membership',summary:'What the membership includes and how it works',isEmergency:false,contacts:['martin'],steps:[
+      {text:'G4P Day Pass is the only current membership. Paid monthly or annually through the Playtomic app.',isWarning:false},
+      {text:'Benefits: FREE weekday court bookings before 4pm (Mon–Fri). Increased active bookings (6 instead of 5).',isWarning:false},
+      {text:'The member only pays their share of the court — they do NOT get the whole court for free. Non-members in the group still pay their own portion.',isWarning:true},
+      {text:'No limit to how many members can play in a single match.',isWarning:false},
+      {text:'Membership is per venue only — a Docklands membership does not apply at Richmond (cross-venue feature coming soon).',isWarning:false},
+      {text:'If membership is not showing in the app, the venue has reached maximum members.',isWarning:false},
+      {text:'If cancelled, renewal is subject to availability and cannot be guaranteed.',isWarning:false},
+    ]},
+    {id:'p7',categoryId:'policies',title:'Club Credit (Wallet)',summary:'How credit works and how to add it at the ProShop',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Customers can add credit to their Playtomic wallet and use it to pay for bookings or lessons.',isWarning:false},
+      {text:'Via Playtomic app: customer goes to Home > Offers > selects a credit offer > tops up wallet. Credit applied automatically.',isWarning:false},
+      {text:'Via ProShop (at the club via Square): customer pays through Square. Then in Playtomic go to Customers > find the customer > Wallet > Add Balance > Custom > select correct wallet > enter amount with 10% bonus added > mark as paid.',isWarning:false},
+      {text:'ProShop benefit: customers get 10% extra. Example — they pay $90 and receive $100 in their wallet. They also avoid the Playtomic commission on future bookings.',isWarning:false},
+      {text:'Mark as paid for: rain cancellations, tournament prizes, or Square credit top-ups.',isWarning:false},
+      {text:'Wallets are purpose-specific. A Coaching Wallet cannot be used to book a court. Always select the correct wallet.',isWarning:true},
+    ]},
+    {id:'p8',categoryId:'policies',title:'Player Levels',summary:'G4P skill levels and what they mean',isEmergency:false,contacts:[],steps:[
+      {text:'Starter (0.0–0.5): First-time player, new to padel and learning the basics.',isWarning:false},
+      {text:'G1 (0.5–1.9): Beginner — starting to rally and understand rules and scoring.',isWarning:false},
+      {text:'G2 (2.0–2.9): Low Intermediate — improved consistency and basic tactics.',isWarning:false},
+      {text:'G3 (3.0–3.9): Intermediate — confident match play and padel-specific shots.',isWarning:false},
+      {text:'G4 (4.0–4.9): High Intermediate — strong tactical awareness and consistency.',isWarning:false},
+      {text:'G5 (5.0+): Advanced — competitive, high-level match experience.',isWarning:false},
+    ]},
+    // BOOKINGS & PAYMENT (INTERNAL)
+    {id:'b1',categoryId:'playtomic',title:'Making a Booking in Playtomic',summary:'Creating a court booking on behalf of a customer',isEmergency:false,contacts:[],steps:[
+      {text:'Open Playtomic and navigate to the calendar for the day you want to book.',isWarning:false},
+      {text:'Select the court and time slot by clicking on the calendar. This can be adjusted once the booking is open.',isWarning:false},
+      {text:'Specify whether payment will be made by one person or split among all players.',isWarning:false},
+      {text:'Add the players — search for their Playtomic account. If they do not have one, add them as a Guest.',isWarning:false},
+      {text:'If the customer is paying at the club: process payment via Square, then update Playtomic and mark the booking as paid.',isWarning:false},
+    ]},
+    {id:'b2',categoryId:'playtomic',title:'Moving or Rescheduling a Booking',summary:'How to move a booking to a different time, court, or day',isEmergency:false,contacts:[],steps:[
+      {text:'Only reschedule if the original booking is NOT within the next 24 hours. Customers cannot do this themselves — it must be done by staff.',isWarning:true},
+      {text:'Different day: open the booking in Playtomic > click the Reschedule button (top right) > find the new date/time > click the slot and drag the box for the full original duration.',isWarning:false},
+      {text:'Same day, different time or court: simply drag and drop the booking into the new time slot on the calendar.',isWarning:false},
+    ]},
+    {id:'b3',categoryId:'playtomic',title:'Cancelling a Booking',summary:'How to cancel a booking in Playtomic',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Confirm the customer is within the cancellation window — more than 24 hours before the session.',isWarning:false},
+      {text:'Open the reservation in Playtomic and select the trash icon at the bottom of the screen.',isWarning:false},
+      {text:'The customer will automatically receive a refund within 2–10 business days.',isWarning:false},
+      {text:'Do NOT cancel a booking when issuing rain credit — keep the booking active and issue a credit instead.',isWarning:true},
+    ]},
+    {id:'b4',categoryId:'playtomic',title:'Giving Wallet Credit to a Customer',summary:'How to add Playtomic credit for rain, prizes, or ProShop top-ups',isEmergency:false,contacts:[],steps:[
+      {text:'In Playtomic, go to the Customers section.',isWarning:false},
+      {text:'Search for the customer\'s name.',isWarning:false},
+      {text:'Select Wallet.',isWarning:false},
+      {text:'Click Add Balance.',isWarning:false},
+      {text:'Choose Custom.',isWarning:false},
+      {text:'Select the correct wallet, enter the amount, and mark it as Paid.',isWarning:false},
+      {text:'Mark as paid for: rain cancellations, tournament prizes, or Square ProShop credit top-ups.',isWarning:false},
+      {text:'For ProShop top-ups: add 10% to the amount (customer pays $90 — enter $100 in the wallet).',isWarning:false},
+    ]},
+    {id:'b5',categoryId:'playtomic',title:'Collecting Payment via Square',summary:'How to charge a customer and handle gift cards at the POS',isEmergency:false,contacts:['square','martin'],steps:[
+      {text:'Collect payment BEFORE the session starts. Exception: if the customer is running late, collect at the end.',isWarning:false},
+      {text:'To charge: select the item from Square and tap Charge.',isWarning:false},
+      {text:'Drinks purchased during a session: collect at the time of purchase if possible. If not, note it and collect at the end.',isWarning:false},
+      {text:'Gift cards: select the item > Charge > All Payment Options > Gift Cards > scan or enter the code.',isWarning:false},
+      {text:'If the item does not exist in Square: use Custom Amount, but email administration with the reason for the charge.',isWarning:true},
+      {text:'We do not accept cash. Cashless only.',isWarning:true},
+      {text:'Always update Playtomic and mark the booking as paid after processing payment at the club.',isWarning:false},
+    ]},
+    // CUSTOMER HELP
+    {id:'ch1',categoryId:'customer',title:'Setting Up a Playtomic Account',summary:'Walk a first-time customer through creating their account',isEmergency:false,contacts:[],steps:[
+      {text:'Open the Playtomic app. The welcome screen will appear on first login. Customer can sign in with Google, Facebook, or create a new profile.',isWarning:false},
+      {text:'A mobile phone number is required to create an account.',isWarning:false},
+      {text:'Once registered, the customer will be prompted to add a profile photo (helps other players recognise them).',isWarning:false},
+      {text:'Select the sport (Padel). Answer the level questions — a rating will be assigned automatically.',isWarning:false},
+      {text:'Tap Start Playing to complete setup.',isWarning:false},
+      {text:'Recommend they find Game4Padel Docklands (206 Lorimer Street) and mark it as a favourite for easy access next time.',isWarning:false},
+    ]},
+    {id:'ch2',categoryId:'customer',title:'How to Book a Court (Customer)',summary:'Walk a customer through booking their own court via Playtomic',isEmergency:false,contacts:[],steps:[
+      {text:'Open Playtomic. Start from the club page: if they have played before, tap Your Clubs at the bottom. If new, go to Book a Court > Location > select Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Play section and tap Book a Court.',isWarning:false},
+      {text:'Choose location: Game4Padel Docklands, 206 Lorimer Street, Docklands.',isWarning:false},
+      {text:'Tap the racket icon and select Padel.',isWarning:false},
+      {text:'Select the day, then choose the time slot.',isWarning:false},
+      {text:'Pick the court.',isWarning:false},
+      {text:'Choose whether to pay their share only or the full court.',isWarning:false},
+      {text:'Tap Continue Payment. Choose the payment method (card or wallet) and tap Pay.',isWarning:false},
+    ]},
+    {id:'ch3',categoryId:'customer',title:'Creating an Open Match (Customer)',summary:'Help a customer create an open match to find other players',isEmergency:false,contacts:[],steps:[
+      {text:'Go to Book a Court in Playtomic.',isWarning:false},
+      {text:'Select Location and choose Game4Padel Docklands.',isWarning:false},
+      {text:'Select Open Matches.',isWarning:false},
+      {text:'Select the date.',isWarning:false},
+      {text:'Tap Book the First Spot.',isWarning:false},
+    ]},
+    {id:'ch4',categoryId:'customer',title:'Joining a Social or Tournament (Customer)',summary:'Help a customer sign up for a social event',isEmergency:false,contacts:[],steps:[
+      {text:'Open Playtomic and go to Book a Court.',isWarning:false},
+      {text:'Select location and choose Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Competitions section.',isWarning:false},
+      {text:'Select the social or tournament activity.',isWarning:false},
+      {text:'Tap Join.',isWarning:false},
+      {text:'Note: if registration is closed but spots are still available, staff need to add the customer manually in Playtomic. Payment via link or at the club.',isWarning:false},
+    ]},
+    {id:'ch5',categoryId:'customer',title:'Buying a Membership (Customer)',summary:'Walk a customer through purchasing the G4P Day Pass',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Open Playtomic > Book a Court > select Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Membership section.',isWarning:false},
+      {text:'Select the G4P Day Pass.',isWarning:false},
+      {text:'Tap Subscribe and complete payment.',isWarning:false},
+      {text:'If the option is not showing: the venue has reached maximum members. Advise the customer to check back later.',isWarning:false},
+    ]},
+    {id:'ch6',categoryId:'customer',title:'Adding Credit to the Wallet (Customer)',summary:'Help a customer top up their Playtomic wallet',isEmergency:false,contacts:[],steps:[
+      {text:'Open Playtomic > Book a Court > select Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Home section.',isWarning:false},
+      {text:'Go to Offers.',isWarning:false},
+      {text:'Select the credit offer they want to purchase. Money is added to their wallet automatically.',isWarning:false},
+      {text:'To USE the wallet: follow normal booking steps. At checkout, select Wallet as the payment method.',isWarning:false},
+      {text:'Remind the customer that wallets are purpose-specific — a Coaching Wallet cannot be used for court bookings.',isWarning:true},
+    ]},
+    {id:'ch7',categoryId:'customer',title:'Booking a Private Lesson (Customer)',summary:'Help a customer book a private coaching session',isEmergency:false,contacts:['coaching'],steps:[
+      {text:'Open Playtomic > Book a Court > select Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Academy section.',isWarning:false},
+      {text:'Select Book a Private Lesson.',isWarning:false},
+      {text:'Choose a coach.',isWarning:false},
+      {text:'Choose the date and time.',isWarning:false},
+    ]},
+    {id:'ch8',categoryId:'customer',title:'Joining an Academy Course (Customer)',summary:'Help a customer enrol in an 8-week academy term',isEmergency:false,contacts:['coaching'],steps:[
+      {text:'Open Playtomic > Book a Court > select Game4Padel Docklands.',isWarning:false},
+      {text:'Go to the Academy section.',isWarning:false},
+      {text:'Select Courses.',isWarning:false},
+      {text:'Select the course and tap Register. Complete payment.',isWarning:false},
+      {text:'Academy courses run for 8 weeks per term. Participants are grouped in teams of 4 by skill level. Payment is upfront for the full term.',isWarning:false},
+    ]},
+    // PROGRAMS & SOCIALS
+    {id:'pr1',categoryId:'programs',title:'Programs Overview',summary:'G4P program structure — terms, formats, and how programs are paid',isEmergency:false,contacts:['coaching','events'],steps:[
+      {text:'All programs follow the Victorian school-holiday calendar — 4 terms per year. Programs may change from term to term.',isWarning:false},
+      {text:'Socials: casual tournaments at a regular time and day each week. Formats include Americano, Mexican, and King of the Court. Organised by skill level. Paid weekly.',isWarning:false},
+      {text:'Academy: 8-week coaching courses. Groups of 4 by skill level. Paid upfront for the full term.',isWarning:false},
+      {text:'Group Coaching: weekly group classes. Customers can sign up for a single session — no need to buy the full course. Paid weekly.',isWarning:false},
+      {text:'League: pairs play against all other pairs at a set time each week. Runs the full term. Paid upfront.',isWarning:false},
+      {text:'Programs that require upfront payment: Academy and League. Programs paid weekly: Socials and Group Coaching.',isWarning:false},
+    ]},
+    {id:'pr2',categoryId:'programs',title:'Creating a Social or Tournament in Playtomic',summary:'Two-part process — create the event, then book the courts',isEmergency:false,contacts:['martin'],steps:[
+      {text:'STEP 1 — Create the event: go to Programs section in Playtomic > click Create Tournament > add a name.',isWarning:false},
+      {text:'Set registration type: individual or as a pair.',isWarning:false},
+      {text:'Set visibility to Public (use Private if you are not ready to go live yet).',isWarning:false},
+      {text:'Set the date. Registration deadline is usually the day before the event.',isWarning:false},
+      {text:'Set the price. Add benefits or group discounts if applicable.',isWarning:false},
+      {text:'Add restrictions: skill level, minimum and maximum players.',isWarning:false},
+      {text:'Do not select courts at this stage — courts are booked manually on the calendar.',isWarning:false},
+      {text:'STEP 2 — Book the courts: go to Schedule section > create a booking > change type to Recurring Booking > select courts (can be multiple at once) > Participants: Social + $0 + Mark as Paid > set the recurrence.',isWarning:false},
+      {text:'Until the deadline, players can join or withdraw freely. After the deadline, add spots manually and collect payment via link or at the club.',isWarning:false},
+    ]},
+    {id:'pr3',categoryId:'programs',title:'Creating an Academy Course in Playtomic',summary:'Two-part process — create the course, then schedule the classes',isEmergency:false,contacts:['coaching','martin'],steps:[
+      {text:'STEP 1 — Create the course: go to Clinics and Programs > Courses > Create New Course.',isWarning:false},
+      {text:'Enter the course name and start/finish dates.',isWarning:false},
+      {text:'Set the player limit and level. Use Automatic and Restricted so only players at the correct level can join.',isWarning:false},
+      {text:'Set payment as one-time payment. Set the course price and class price the same (avoids players signing up for a single class only).',isWarning:false},
+      {text:'Apply Custom Pricing for any benefit groups if applicable.',isWarning:false},
+      {text:'STEP 2 — Schedule the classes: go to Schedule section > click the day the course starts > change booking type to Course Class > choose the Course Class this schedule belongs to > assign court > set recurrence > set duration and dates.',isWarning:false},
+    ]},
+    // COMPLAINTS
+    {id:'ci1',categoryId:'complaints',title:'Difficult or Aggressive Customer',summary:'Customer is angry, argumentative, or not cooperating',isEmergency:false,contacts:['martin','sos'],steps:[
+      {text:'Stay calm. Lower your voice slightly — do not match their energy or raise yours.',isWarning:false},
+      {text:'Listen without interrupting. Let them feel heard before you respond.',isWarning:false},
+      {text:'Acknowledge the frustration without admitting fault: "I understand this is frustrating — let me see what I can do."',isWarning:false},
+      {text:'Offer a practical solution within your authority. If unsure: "Let me check with my manager and come straight back to you."',isWarning:false},
+      {text:'Do not make financial commitments (refunds, credits) above $[UPDATE] without Martin\'s approval first.',isWarning:true},
+      {text:'If the customer becomes threatening or refuses to leave: calmly say management needs to be involved, then call Martin. If there is a safety risk, call 000.',isWarning:true},
+      {text:'Log the incident: customer name (if known), the complaint, and action taken.',isWarning:false},
+    ]},
+    {id:'ci2',categoryId:'complaints',title:'Injury on Court',summary:'A player has been injured during play',isEmergency:true,contacts:['martin','sos'],steps:[
+      {text:'Stop play on the affected court immediately.',isWarning:false},
+      {text:'Minor injury (small cut, rolled ankle, mild pain): retrieve the first aid kit [UPDATE: location] and apply basic first aid. Offer water and a chair.',isWarning:false},
+      {text:'Serious injury (fracture, head or neck injury, loss of consciousness, chest pain, breathing difficulty): call 000 immediately. State: "Game4Padel Docklands, 206 Lorimer Street, Docklands." Do NOT move the patient.',isWarning:true},
+      {text:'Send someone to meet the ambulance at the building entrance.',isWarning:false},
+      {text:'Call Martin immediately.',isWarning:false},
+      {text:'Do NOT admit liability or make statements about fault to the injured person or bystanders.',isWarning:true},
+      {text:'Complete an incident report as soon as the situation is under control. [UPDATE: incident report location]',isWarning:false},
+      {text:'Preserve CCTV footage if the injury may result in a claim. [UPDATE: CCTV access process]',isWarning:false},
+    ]},
+    {id:'ci3',categoryId:'complaints',title:'Lost Property',summary:'Customer has lost something, or an item has been handed in',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Check the lost property storage first. [UPDATE: location of lost property box]',isWarning:false},
+      {text:'Check courts, changerooms, and reception.',isWarning:false},
+      {text:'If found: ask the customer to describe the item before showing it, to confirm ownership.',isWarning:false},
+      {text:'If an item is handed in: log it — date found, description, location found, your name.',isWarning:false},
+      {text:'Valuable items (phones, wallets, keys): store securely [UPDATE: secure storage location] and inform Martin.',isWarning:false},
+      {text:'If not found: take the customer\'s name and contact number and advise you will call if it turns up.',isWarning:false},
+    ]},
+    {id:'ci4',categoryId:'complaints',title:'Noise Complaint',summary:'Complaint received about noise from courts, music, or customers',isEmergency:false,contacts:['martin'],steps:[
+      {text:'Take the complaint seriously and log it regardless of whether it seems reasonable.',isWarning:false},
+      {text:'Identify the source: court noise, music volume, a specific group, or external.',isWarning:false},
+      {text:'Take reasonable action: politely ask players to keep it down, reduce music volume, or address the specific issue.',isWarning:false},
+      {text:'If the complaint is from Building Management or a neighbouring tenant: treat as high priority and resolve immediately.',isWarning:true},
+      {text:'Log: date, time, source of complaint, nature of noise, action taken.',isWarning:false},
+      {text:'If recurring or unresolvable: contact Martin.',isWarning:false},
+    ]},
+    // EMERGENCY
+    {id:'e1',categoryId:'emergency',title:'Fire or Evacuation',summary:'Fire alarm has activated or evacuation is required',isEmergency:true,contacts:['martin','sos'],steps:[
+      {text:'Call 000 immediately. State: "Fire at Game4Padel Docklands, 206 Lorimer Street, Docklands."',isWarning:true},
+      {text:'Activate the fire alarm if not already triggered. [UPDATE: location of fire alarm panel or break-glass point]',isWarning:false},
+      {text:'Clear all courts and common areas. Use a calm, firm voice: "Please stop play and exit the venue now."',isWarning:false},
+      {text:'Do NOT stop to collect personal belongings or equipment.',isWarning:true},
+      {text:'Check all areas are clear — courts, changerooms, bathrooms, office.',isWarning:false},
+      {text:'Guide everyone to the assembly point: [UPDATE: assembly point location]',isWarning:false},
+      {text:'Account for all staff members.',isWarning:false},
+      {text:'Do NOT re-enter the building until the fire brigade gives the all-clear.',isWarning:true},
+      {text:'Call Martin once everyone is safely evacuated.',isWarning:false},
+    ]},
+    {id:'e2',categoryId:'emergency',title:'Medical Emergency',summary:'Serious medical event requiring immediate response',isEmergency:true,contacts:['martin','sos'],steps:[
+      {text:'Call 000 immediately. State: "Medical emergency at Game4Padel Docklands, 206 Lorimer Street, Docklands." Describe the situation and stay on the line.',isWarning:true},
+      {text:'Send someone to meet the ambulance at the building entrance.',isWarning:false},
+      {text:'Clear the area around the patient.',isWarning:false},
+      {text:'If the patient is unresponsive and not breathing normally: begin CPR if trained. If not trained, the 000 operator will guide you step by step.',isWarning:false},
+      {text:'AED (defibrillator) location: [UPDATE — is there one on site? Where?]',isWarning:false},
+      {text:'First aid kit location: [UPDATE]',isWarning:false},
+      {text:'Do NOT move the patient unless in immediate danger.',isWarning:true},
+      {text:'Stay on the line with 000 until paramedics arrive.',isWarning:false},
+      {text:'Call Martin immediately after calling 000.',isWarning:false},
+      {text:'Complete an incident report once the situation is under control.',isWarning:false},
+    ]},
+    {id:'e3',categoryId:'emergency',title:'Full Venue Power Outage',summary:'All courts and common areas have lost power',isEmergency:true,contacts:['martin','building','electrician','sos'],steps:[
+      {text:'Stay calm. Emergency lighting should activate automatically. Do not alarm customers.',isWarning:false},
+      {text:'Stop all play immediately — courts are unsafe without proper lighting.',isWarning:false},
+      {text:'Look outside to determine if this is a street-level outage or isolated to the venue.',isWarning:false},
+      {text:'Call Building Management immediately. [UPDATE: building management number]',isWarning:false},
+      {text:'Call Martin right away.',isWarning:false},
+      {text:'If Building Management is unresponsive after 15 minutes: call the emergency electrician.',isWarning:false},
+      {text:'Do NOT attempt to reset the main switchboard without authorisation.',isWarning:true},
+      {text:'Guide customers calmly to exits if needed. Address: 206 Lorimer Street, Docklands.',isWarning:false},
+      {text:'Once power is restored: process refunds or rebookings in Playtomic for all interrupted sessions.',isWarning:false},
+    ]},
+    {id:'e4',categoryId:'emergency',title:'Security Incident or Break-in',summary:'Intruder, break-in, or security threat on premises',isEmergency:true,contacts:['martin','sos'],steps:[
+      {text:'Do NOT confront the intruder under any circumstances.',isWarning:true},
+      {text:'Move to a safe location. Lock a door between yourself and the intruder if safely possible.',isWarning:false},
+      {text:'Call 000 immediately. State: "Security incident at Game4Padel Docklands, 206 Lorimer Street, Docklands."',isWarning:true},
+      {text:'Alert other staff quietly if safe to do so.',isWarning:false},
+      {text:'Call Martin after calling 000.',isWarning:false},
+      {text:'Do NOT touch or disturb anything in the affected area — preserve the scene for police.',isWarning:true},
+      {text:'Wait for police. Do not re-enter the area until given clearance.',isWarning:false},
+    ]},
+  ]
+};
+
+const STORE2='g4p_v2';const PINKEY2='g4p_pin_v2';
+let D=null,adminOn=false,curCat=null,curProc=null,pin='',pinMode='enter',newPin='',editSteps=[];
+function loadData(){try{const s=localStorage.getItem(STORE2);D=s?JSON.parse(s):clone(DEFAULT);}catch(e){D=clone(DEFAULT);}}
+function saveData(){localStorage.setItem(STORE2,JSON.stringify(D));}
+function getPin(){return localStorage.getItem(PINKEY2)||'1234';}
+function storePin(p){localStorage.setItem(PINKEY2,p);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isUpdate(s){return(s||'').includes('[UPDATE]');}
+
+function go(screen,id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  window.scrollTo(0,0);
+  if(screen==='home'){curCat=null;curProc=null;renderHome();}
+  else if(screen==='category'){curCat=id;renderCatScreen(id);}
+  else if(screen==='procedure'){curProc=id;renderProcScreen(id);}
+  else if(screen==='admin'){renderAdminScreen();}
+}
+
+function renderHome(){
+  const grid=document.getElementById('cat-grid');
+  const sorted=[...D.categories].sort((a,b)=>a.order-b.order);
+  grid.innerHTML=sorted.map(c=>{
+    const n=D.procedures.filter(p=>p.categoryId===c.id).length;
+    const isEm=c.colour==='red';
+    return`<button class="cat-card${isEm?' is-emergency':''}" onclick="go('category','${c.id}')">
+      <div class="cat-stripe" style="background:${COLS[c.colour]||COLS.blue}"></div>
+      <span class="cat-icon">${c.icon}</span>
+      <div class="cat-name">${esc(c.name)}</div>
+      <div class="cat-count">${n} ${n===1?'item':'items'}</div>
+    </button>`;
+  }).join('');
+  if(adminOn){grid.insertAdjacentHTML('beforeend',`<button class="cat-card cat-add-card" onclick="openCatModal(null)"><span class="cat-icon">＋</span><div class="cat-name">Add Category</div></button>`);}
+}
+
+function renderCatScreen(catId){
+  const cat=D.categories.find(c=>c.id===catId);if(!cat)return;
+  document.getElementById('cat-screen-title').textContent=cat.icon+' '+cat.name;
+  const addBtn=document.getElementById('cat-add-btn');
+  if(adminOn){addBtn.classList.remove('hidden');addBtn.onclick=()=>openProcModal(null,catId);}
+  else{addBtn.classList.add('hidden');}
+  const body=document.getElementById('cat-screen-body');
+  let html='';
+  if(catId==='contacts'){
+    html+=`<div class="section-label" style="margin-bottom:14px">All Contacts</div><div class="contacts-full-list">${D.contacts.map(c=>renderFullContact(c)).join('')}</div><div class="section-label" style="margin:20px 0 14px">Guides</div>`;
+  }
+  const procs=D.procedures.filter(p=>p.categoryId===catId);
+  if(procs.length>0){html+=`<div class="proc-group">${procs.map(p=>`<button class="proc-item" onclick="go('procedure','${p.id}')">
+    ${p.isEmergency?'<span class="badge-urgent">URGENT</span>':''}
+    <div class="proc-item-body"><div class="proc-item-title">${esc(p.title)}</div>${p.summary?`<div class="proc-item-sub">${esc(p.summary)}</div>`:''}</div>
+    <span class="chevron">›</span></button>`).join('')}</div>`;}
+  else{html+=`<p style="color:var(--text2);text-align:center;padding:40px 0">No procedures yet. Tap + Add to create one.</p>`;}
+  body.innerHTML=html;
+}
+
+function renderFullContact(c){
+  const hasPhone=c.phone&&!isUpdate(c.phone);
+  const hasEmail=c.email&&c.email!==''&&!isUpdate(c.email);
+  const is000=c.phone==='000';
+  return`<div class="contact-full-card">
+    <div class="contact-full-info">
+      <div class="contact-full-name">${esc(c.name)}</div>
+      <div class="contact-full-role">${esc(c.role)}</div>
+      ${c.notes?`<div class="contact-full-notes">${esc(c.notes)}</div>`:''}
+      ${!hasPhone?`<div style="color:var(--orange);font-size:12px;margin-top:4px">⚠️ Phone not set — update in Admin</div>`:''}
+    </div>
+    <div class="contact-actions">
+      ${hasPhone?`<a href="tel:${c.phone.replace(/\s/g,'')}" class="c-btn c-btn-call">📞 ${c.phone}</a>`:''}
+      ${hasPhone&&!is000?`<a href="sms:${c.phone.replace(/\s/g,'')}" class="c-btn c-btn-sms">💬</a>`:''}
+      ${hasEmail?`<a href="mailto:${c.email}" class="c-btn c-btn-mail">✉️</a>`:''}
+    </div>
+  </div>`;
+}
+
+function renderProcScreen(procId){
+  const p=D.procedures.find(x=>x.id===procId);if(!p)return;
+  const cat=D.categories.find(c=>c.id===p.categoryId);
+  document.getElementById('proc-screen-title').textContent=p.title;
+  const back=document.getElementById('proc-back-btn');
+  back.textContent='‹ '+(cat?cat.name:'Back');back.onclick=()=>go('category',p.categoryId);
+  const editBtn=document.getElementById('proc-edit-btn');
+  if(adminOn){editBtn.classList.remove('hidden');editBtn.onclick=()=>openProcModal(procId,p.categoryId);}
+  else{editBtn.classList.add('hidden');}
+  const linked=(p.contacts||[]).map(id=>D.contacts.find(c=>c.id===id)).filter(Boolean);
+  const stepsHtml=(p.steps||[]).map((s,i)=>`<div class="step-row${s.isWarning?' is-warn':''}">
+    <div class="step-num${s.isWarning?' warn':''}">${i+1}</div><div class="step-text">${esc(s.text)}</div></div>`).join('');
+  const contactsHtml=linked.length>0?`<hr class="contacts-divider"><div class="section-label">Relevant Contacts</div>${linked.map(c=>{
+    const hasPhone=c.phone&&!isUpdate(c.phone);const hasEmail=c.email&&c.email!==''&&!isUpdate(c.email);const is000=c.phone==='000';
+    return`<div class="inline-contact">
+      <div class="contact-full-info"><div class="contact-full-name">${esc(c.name)}</div><div class="contact-full-role">${esc(c.role)}</div>${!hasPhone?`<div style="color:var(--orange);font-size:12px;margin-top:3px">⚠️ Add phone in Admin</div>`:''}</div>
+      <div class="contact-actions">
+        ${hasPhone?`<a href="tel:${c.phone.replace(/\s/g,'')}" class="c-btn c-btn-call">📞 ${c.phone}</a>`:''}
+        ${hasPhone&&!is000?`<a href="sms:${c.phone.replace(/\s/g,'')}" class="c-btn c-btn-sms">💬</a>`:''}
+        ${hasEmail?`<a href="mailto:${c.email}" class="c-btn c-btn-mail">✉️</a>`:''}
+      </div></div>`;}).join('')}`:'';
+  document.getElementById('proc-body').innerHTML=`
+    ${p.isEmergency?`<div class="proc-emergency-box">🚨 Emergency Procedure — follow steps in order and do not delay.</div>`:''}
+    <h1 class="proc-h1">${esc(p.title)}</h1>
+    ${p.summary?`<p class="proc-summary">${esc(p.summary)}</p>`:''}
+    <div class="section-label">Steps</div>${stepsHtml}${contactsHtml}`;
+}
+
+document.getElementById('search-input').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  const rs=document.getElementById('search-results-section');const cs=document.getElementById('cat-section');
+  const list=document.getElementById('search-list');const info=document.getElementById('search-info');
+  if(!q){rs.classList.add('hidden');cs.classList.remove('hidden');return;}
+  rs.classList.remove('hidden');cs.classList.add('hidden');
+  const hits=D.procedures.filter(p=>p.title.toLowerCase().includes(q)||(p.summary||'').toLowerCase().includes(q)||(p.steps||[]).some(s=>s.text.toLowerCase().includes(q)));
+  info.textContent=`${hits.length} result${hits.length!==1?'s':''} for "${this.value.trim()}"`;
+  list.innerHTML=hits.length===0?`<div style="padding:40px 20px;text-align:center;color:var(--text2)">No procedures found.</div>`:hits.map(p=>{
+    const cat=D.categories.find(c=>c.id===p.categoryId);
+    return`<button class="proc-item" onclick="go('procedure','${p.id}')">
+      ${p.isEmergency?'<span class="badge-urgent">URGENT</span>':''}
+      <div class="proc-item-body"><div class="proc-item-title">${esc(p.title)}</div><div class="proc-item-sub">${cat?esc(cat.name):''} — ${esc(p.summary||'')}</div></div>
+      <span class="chevron">›</span></button>`;}).join('');
+});
+
+function renderAdminScreen(){
+  const sorted=[...D.categories].sort((a,b)=>a.order-b.order);
+  document.getElementById('admin-cats').innerHTML=sorted.map(c=>{
+    const n=D.procedures.filter(p=>p.categoryId===c.id).length;
+    return`<div class="admin-row"><span style="font-size:22px">${c.icon}</span>
+      <div class="admin-row-text"><div class="admin-row-name">${esc(c.name)}</div><div class="admin-row-sub">${n} procedure${n!==1?'s':''}</div></div>
+      <div class="admin-btns"><button class="a-btn a-btn-view" onclick="go('category','${c.id}')">View</button><button class="a-btn a-btn-edit" onclick="openCatModal('${c.id}')">Edit</button><button class="a-btn a-btn-del" onclick="confirmDeleteCat('${c.id}')">Delete</button></div></div>`;}).join('');
+  document.getElementById('admin-contacts').innerHTML=D.contacts.map(c=>`<div class="admin-row">
+    <div class="admin-row-text"><div class="admin-row-name">${esc(c.name)}</div><div class="admin-row-sub">${esc(c.role)} · ${c.phone&&!isUpdate(c.phone)?c.phone:'⚠️ No phone set'}</div></div>
+    <div class="admin-btns"><button class="a-btn a-btn-edit" onclick="openContactModal('${c.id}')">Edit</button><button class="a-btn a-btn-del" onclick="confirmDeleteContact('${c.id}')">Delete</button></div></div>`).join('');
+}
+
+function exitAdmin(){adminOn=false;document.getElementById('admin-banner').classList.add('hidden');document.getElementById('admin-trigger').textContent='⚙ Admin';document.getElementById('admin-trigger').onclick=promptPin;go('home');}
+
+function promptPin(){pin='';pinMode='enter';document.getElementById('pin-title').textContent='Enter Admin PIN';document.getElementById('pin-error').textContent='';updateDots();document.getElementById('modal-pin').classList.remove('hidden');}
+function changePin(){pin='';newPin='';pinMode='new';document.getElementById('pin-title').textContent='Enter New PIN';document.getElementById('pin-error').textContent='';updateDots();document.getElementById('modal-pin').classList.remove('hidden');}
+function pinKey(d){if(pin.length>=4)return;pin+=d;updateDots();if(pin.length===4)setTimeout(procesPin,180);}
+function pinBackspace(){pin=pin.slice(0,-1);updateDots();document.getElementById('pin-error').textContent='';}
+function updateDots(){for(let i=0;i<4;i++)document.getElementById('pd'+i).classList.toggle('on',i<pin.length);}
+function procesPin(){
+  if(pinMode==='enter'){
+    if(pin===getPin()){closeModal('modal-pin');adminOn=true;document.getElementById('admin-banner').classList.remove('hidden');document.getElementById('admin-trigger').textContent='⚙ Admin';document.getElementById('admin-trigger').onclick=()=>go('admin');go('admin');}
+    else{document.getElementById('pin-error').textContent='Incorrect PIN. Try again.';pin='';updateDots();}
+  }else if(pinMode==='new'){newPin=pin;pin='';pinMode='confirm';document.getElementById('pin-title').textContent='Confirm New PIN';updateDots();}
+  else if(pinMode==='confirm'){if(pin===newPin){storePin(pin);closeModal('modal-pin');alert('PIN updated successfully.');}else{document.getElementById('pin-error').textContent='PINs do not match. Try again.';pin='';newPin='';pinMode='new';document.getElementById('pin-title').textContent='Enter New PIN';updateDots();}}
+}
+
+function buildSwatches(selected){
+  document.getElementById('cat-colour').value=selected;
+  document.getElementById('swatch-row').innerHTML=Object.entries(COLS).map(([k,v])=>`<div class="swatch${k===selected?' selected':''}" style="background:${v}" onclick="selectColour('${k}')"></div>`).join('');
+}
+function selectColour(k){document.getElementById('cat-colour').value=k;document.querySelectorAll('.swatch').forEach((s,i)=>{s.classList.toggle('selected',Object.keys(COLS)[i]===k);});}
+function openCatModal(id){const cat=id?D.categories.find(c=>c.id===id):null;document.getElementById('cat-modal-title').textContent=cat?'Edit Category':'Add Category';document.getElementById('cat-id').value=cat?cat.id:'';document.getElementById('cat-name').value=cat?cat.name:'';document.getElementById('cat-icon').value=cat?cat.icon:'';buildSwatches(cat?cat.colour:'blue');document.getElementById('modal-cat').classList.remove('hidden');}
+function saveCat(){const id=document.getElementById('cat-id').value;const name=document.getElementById('cat-name').value.trim();const icon=document.getElementById('cat-icon').value.trim()||'📄';const colour=document.getElementById('cat-colour').value;if(!name){alert('Please enter a name.');return;}if(id){const c=D.categories.find(x=>x.id===id);if(c){c.name=name;c.icon=icon;c.colour=colour;}}else{D.categories.push({id:uid(),name,icon,colour,order:D.categories.length});}saveData();closeModal('modal-cat');renderAdminScreen();renderHome();}
+function confirmDeleteCat(id){const cat=D.categories.find(c=>c.id===id);const n=D.procedures.filter(p=>p.categoryId===id).length;confirmAction('Delete Category?',`This will delete "${cat.name}" and all ${n} procedure${n!==1?'s':''} in it. This cannot be undone.`,()=>{D.categories=D.categories.filter(c=>c.id!==id);D.procedures=D.procedures.filter(p=>p.categoryId!==id);saveData();renderAdminScreen();renderHome();});}
+
+function renderStepsEditor(){const el=document.getElementById('steps-editor');if(editSteps.length===0){el.innerHTML=`<p style="color:var(--text2);font-size:14px;padding:6px 0 10px">No steps yet — click Add Step.</p>`;return;}el.innerHTML=`<div class="steps-list">${editSteps.map((s,i)=>`<div class="step-edit-row"><input class="step-edit-input" type="text" value="${esc(s.text)}" placeholder="Step description" onchange="editSteps[${i}].text=this.value" oninput="editSteps[${i}].text=this.value"><button class="step-warn-btn${s.isWarning?' on':''}" onclick="toggleWarn(${i})" title="Toggle warning">⚠️</button>${i>0?`<button class="step-move-btn" onclick="moveStep(${i},-1)">↑</button>`:'<div style="width:28px"></div>'}${i<editSteps.length-1?`<button class="step-move-btn" onclick="moveStep(${i},1)">↓</button>`:'<div style="width:28px"></div>'}<button class="step-del-btn" onclick="removeStep(${i})">×</button></div>`).join('')}</div>`;}
+function addStep(){editSteps.push({text:'',isWarning:false});renderStepsEditor();setTimeout(()=>{const ins=document.querySelectorAll('.step-edit-input');if(ins.length)ins[ins.length-1].focus();},80);}
+function toggleWarn(i){editSteps[i].isWarning=!editSteps[i].isWarning;renderStepsEditor();}
+function removeStep(i){editSteps.splice(i,1);renderStepsEditor();}
+function moveStep(i,d){const j=i+d;if(j<0||j>=editSteps.length)return;[editSteps[i],editSteps[j]]=[editSteps[j],editSteps[i]];renderStepsEditor();}
+function syncStepInputs(){document.querySelectorAll('.step-edit-input').forEach((inp,i)=>{if(editSteps[i])editSteps[i].text=inp.value;});}
+function renderContactsChecklist(selected){document.getElementById('contacts-checklist').innerHTML=D.contacts.map(c=>`<label class="contact-check-item"><input type="checkbox" value="${c.id}" ${selected.includes(c.id)?'checked':''}><span><strong>${esc(c.name)}</strong> — ${esc(c.role)}</span></label>`).join('');}
+function getSelectedContacts(){return[...document.querySelectorAll('#contacts-checklist input:checked')].map(x=>x.value);}
+function openProcModal(id,catId){const p=id?D.procedures.find(x=>x.id===id):null;document.getElementById('proc-modal-title').textContent=p?'Edit Procedure':'Add Procedure';document.getElementById('proc-id').value=p?p.id:'';document.getElementById('proc-cat-id').value=catId||(p?p.categoryId:'');document.getElementById('proc-title').value=p?p.title:'';document.getElementById('proc-summary').value=p?(p.summary||''):'';document.getElementById('proc-emergency').checked=p?!!p.isEmergency:false;document.getElementById('proc-del-btn').classList.toggle('hidden',!p);editSteps=p?clone(p.steps||[]):[];renderStepsEditor();renderContactsChecklist(p?(p.contacts||[]):[]);document.getElementById('modal-proc').classList.remove('hidden');}
+function saveProc(){syncStepInputs();const id=document.getElementById('proc-id').value;const catId=document.getElementById('proc-cat-id').value;const title=document.getElementById('proc-title').value.trim();const summary=document.getElementById('proc-summary').value.trim();const isEm=document.getElementById('proc-emergency').checked;const contacts=getSelectedContacts();const steps=editSteps.filter(s=>s.text.trim());if(!title){alert('Please enter a title.');return;}if(id){const p=D.procedures.find(x=>x.id===id);if(p){p.title=title;p.summary=summary;p.isEmergency=isEm;p.steps=steps;p.contacts=contacts;}}else{D.procedures.push({id:uid(),categoryId:catId,title,summary,isEmergency:isEm,steps,contacts});}saveData();closeModal('modal-proc');if(curCat)renderCatScreen(curCat);}
+function deleteProc(){const id=document.getElementById('proc-id').value;const p=D.procedures.find(x=>x.id===id);confirmAction('Delete Procedure?',`This will permanently delete "${p?p.title:'this procedure'}". This cannot be undone.`,()=>{D.procedures=D.procedures.filter(x=>x.id!==id);saveData();closeModal('modal-proc');if(curCat)renderCatScreen(curCat);});}
+
+function openContactModal(id){const c=id?D.contacts.find(x=>x.id===id):null;document.getElementById('contact-modal-title').textContent=c?'Edit Contact':'Add Contact';document.getElementById('contact-id').value=c?c.id:'';document.getElementById('contact-name').value=c?c.name:'';document.getElementById('contact-role').value=c?c.role:'';document.getElementById('contact-phone').value=c?c.phone:'';document.getElementById('contact-email').value=c?c.email:'';document.getElementById('contact-notes').value=c?c.notes:'';document.getElementById('contact-del-btn').classList.toggle('hidden',!c);document.getElementById('modal-contact').classList.remove('hidden');}
+function saveContact(){const id=document.getElementById('contact-id').value;const name=document.getElementById('contact-name').value.trim();const role=document.getElementById('contact-role').value.trim();const phone=document.getElementById('contact-phone').value.trim();const email=document.getElementById('contact-email').value.trim();const notes=document.getElementById('contact-notes').value.trim();if(!name){alert('Please enter a name.');return;}if(id){const c=D.contacts.find(x=>x.id===id);if(c){c.name=name;c.role=role;c.phone=phone;c.email=email;c.notes=notes;}}else{D.contacts.push({id:uid(),name,role,phone,email,notes});}saveData();closeModal('modal-contact');renderAdminScreen();if(curCat)renderCatScreen(curCat);if(curProc)renderProcScreen(curProc);}
+function deleteContact(){const id=document.getElementById('contact-id').value;const c=D.contacts.find(x=>x.id===id);confirmAction('Remove Contact?',`This will remove "${c?c.name:'this contact'}" from all procedures.`,()=>{D.contacts=D.contacts.filter(x=>x.id!==id);D.procedures.forEach(p=>{p.contacts=(p.contacts||[]).filter(cid=>cid!==id);});saveData();closeModal('modal-contact');renderAdminScreen();});}
+function confirmDeleteContact(id){const c=D.contacts.find(x=>x.id===id);confirmAction('Remove Contact?',`This will remove "${c?c.name:'this contact'}" from all procedures.`,()=>{D.contacts=D.contacts.filter(x=>x.id!==id);D.procedures.forEach(p=>{p.contacts=(p.contacts||[]).filter(cid=>cid!==id);});saveData();renderAdminScreen();});}
+
+let confirmCb=null;
+function confirmAction(title,msg,cb){document.getElementById('confirm-title').textContent=title;document.getElementById('confirm-msg').textContent=msg;confirmCb=cb;document.getElementById('modal-confirm').classList.remove('hidden');}
+document.getElementById('confirm-ok').addEventListener('click',()=>{closeModal('modal-confirm');if(confirmCb){confirmCb();confirmCb=null;}});
+function doReset(){localStorage.removeItem(STORE2);loadData();renderAdminScreen();renderHome();}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o&&o.id!=='modal-pin'&&o.id!=='modal-confirm')closeModal(o.id);});});
+
+loadData();renderHome();
+</script>
+</body>
+</html>
